@@ -1,0 +1,46 @@
+local filename = arg[1] or "data.txt"
+
+local function read_file(path)
+	local file = io.open(path, "rb")
+	if not file then
+		error("File not found")
+	end
+	local content = file:read("*a")
+	file:close()
+	return content
+end
+
+local function split_string_to_chars(s)
+	local result = {}
+	local trimmed = s:match("^%s*(.-)%s*$")
+	for char in trimmed:gmatch(".") do
+		result[#result + 1] = char
+	end
+	return result
+end
+
+local function split_program(file)
+	local input = read_file(file)
+	return split_string_to_chars(input)
+end
+
+local path = { "r", "o", "y", "g", "b", "v" }
+local program_index = 0
+local program = split_program(filename)
+local pathIndex = 0
+local distance = 0
+
+while true do
+	distance = distance + 1
+	pathIndex = distance % #path
+
+	if path[pathIndex + 1] == program[program_index + 1] then
+		program_index = program_index + 1
+	end
+
+	if program_index == #program then
+		break
+	end
+end
+
+print(distance)
